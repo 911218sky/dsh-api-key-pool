@@ -1,6 +1,6 @@
 {
   "name": "dsh-api-key-pool",
-  "version": "0.5.12",
+  "version": "0.5.13",
   "description": "Multi-key sticky-until-fail + failover pool for DeepSeek Harness providers.",
   "author": "911218sky",
   "license": "MIT",
@@ -44,7 +44,7 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/cordis": "^4.0.4 || ^4.1.0",
     "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-0 <0.3.0",
     "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-0 <0.3.0",
     "@deepseek-ai/dsh-home-paths": ">=0.2.0-0 <0.3.0",
