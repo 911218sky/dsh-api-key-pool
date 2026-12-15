@@ -51,11 +51,10 @@ export function apply(ctx: PluginContextWithEvents, config: PluginConfig = {}): 
         // llm/stream cannot replace `options` (waterfall closes over the
         // original). DSH freezes agent-loop requests, so mutate is a no-op;
         // credentials.set via applyKeyToEnv is what llm-pi-ai resolves.
+        // DSH 0.3 GenerateOptions carries no apiKey/headers fields; the
+        // credentials seam (applyKeyToEnv) is the injection path adapters read.
         await manager.withEnvSerial(provider, async () => {
           await manager.applyKeyToEnv(provider, key)
-          if (options && typeof options === 'object') {
-            manager.applyKeyToCallConfig(options, key)
-          }
         })
         try {
           yield* next() as AsyncIterable<unknown>

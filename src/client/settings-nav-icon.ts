@@ -47,7 +47,7 @@ export function syncSettingsNavMarkers(
   const buttons = root.querySelectorAll<HTMLButtonElement>(
     '[role="dialog"] nav button, nav button',
   )
-  for (const button of buttons) {
+  for (const button of Array.from(buttons)) {
     if (buttonMatchesLabel(button, label)) {
       button.setAttribute(SETTINGS_NAV_MARKER, '')
     } else {
